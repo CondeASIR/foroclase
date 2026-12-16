@@ -15,6 +15,7 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
+  --center: #F59E0B;
   --bg: #12141C;
   --surface: #1C1F2B;
   --surface-2: #292D3D;
@@ -22,7 +23,7 @@
   --muted: #ABB1C6;
   --line: #6D748F;
   --side: #191C28;
-  --board: color-mix(in srgb, var(--center) 24%, #171A25);
+  --board: #3a34a8;
   --toast: #292D3D;
   --accent-text: color-mix(in srgb, var(--center) 40%, #FFFFFF);
   color-scheme: dark;
