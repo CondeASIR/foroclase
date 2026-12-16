@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ForoClase · El tablón donde todos tienen voz</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Se aplica el tema antes de pintar para evitar parpadeos
+    (function () {
+      var t;
+      try { t = localStorage.getItem('foroclase-tema'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <nav class="sidebar" aria-label="Principal">
+    <div class="brand">
+      <img src="favicon.svg" alt="" width="36" height="36">
+      <span><b>Foro</b>Clase</span>
+    </div>
+    <div class="centre">
+      <span class="centre-logo" id="centreLogo">CA</span>
+      <span id="centreName">Centro Alameda</span>
+    </div>
+    <div class="menu" id="menu"></div>
+    <div class="classrooms">
+      <strong>Mis aulas</strong>
+      <span>Matemáticas II · 2.º Bach B</span>
+      <span>Matemáticas I · 1.º Bach A</span>
+      <span>Tutoría 2.º Bach B</span>
+    </div>
+    <div class="nexo">NEXO<i>.</i></div>
+  </nav>
+
+  <main>
+    <div class="topbar">
+      <div class="roles" role="group" aria-label="Ver como">
+        <span>Ver como</span>
+        <button type="button" data-role="profesor">Profesor</button>
+        <button type="button" data-role="alumno">Alumno</button>
+        <button type="button" data-role="direccion">Dirección</button>
+      </div>
+      <div class="user">
+        <strong id="person"></strong>
+        <button type="button" id="themeToggle" class="btn-outline"></button>
+      </div>
+    </div>
+
+    <header>
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+    </header>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <!-- Canal del aula -->
+    <section id="viewFeed" class="board" aria-label="Tablón">
+      <form id="composer" class="note">
+        <label for="draft" id="composerLabel"></label>
+        <textarea id="draft" rows="2"></textarea>
+        <div class="when" id="eventFields">
+          <label>Fecha para el calendario (opcional) <input type="date" id="eventDate"></label>
+          <label>Nombre del evento <input type="text" id="eventName" placeholder="Examen, entrega, excursión"></label>
+        </div>
+        <div class="row">
+          <label class="check" id="allowWrap"><input type="checkbox" id="allow" checked> Permitir comentarios</label>
+          <small id="signed">Se publica con tu nombre.</small>
+          <button class="btn">Publicar</button>
+        </div>
+      </form>
+      <div id="posts" class="posts"></div>
+    </section>
+
+    <!-- Calendario -->
+    <div id="viewCalendar" class="results">
+      <section class="panel" aria-label="Mes">
+        <div class="row">
+          <button type="button" class="btn-outline" id="prevMonth">Anterior</button>
+          <h2 id="monthName" aria-live="polite"></h2>
+          <button type="button" class="btn-outline" id="nextMonth">Siguiente</button>
+        </div>
+        <div class="month" id="month"></div>
+      </section>
+      <section class="panel">
+        <h2>Próximos eventos</h2>
+        <ul id="upcoming" class="upcoming"></ul>
+      </section>
+    </div>
+
+    <!-- Encuesta del alumno -->
+    <section id="viewAnswer" class="stack">
+      <form id="survey" class="stack"></form>
+      <div id="surveyDone" class="panel"><h2>Respuestas enviadas</h2><p>Nadie puede saber cuáles son las tuyas. La próxima encuesta llegará en el siguiente periodo.</p></div>
+    </section>
+
+    <!-- Resultados -->
+    <div id="viewResults" class="results">
+      <section class="panel">
+        <h2>Resultados del trimestre</h2>
+        <p class="muted"><span id="count"></span> de 27 alumnos han respondido. Media sobre 5.</p>
+        <div id="bars"></div>
+      </section>
+      <section class="stack">
+        <h2>Próxima encuesta</h2>
+        <div id="bank" class="stack"></div>
+        <form id="addQuestion" class="stack">
+          <label for="newQ">Escribir una pregunta nueva</label>
+          <input id="newQ" type="text">
+          <button class="btn-outline">Añadir pregunta</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Personalización -->
+    <section id="viewCustom" class="panel custom">
+      <label>Nombre del centro <input type="text" id="inName"></label>
+      <label>Iniciales del logo <input type="text" id="inLogo" maxlength="3"></label>
+      <div>
+        <strong>Color del centro</strong>
+        <div id="swatches" class="swatches"></div>
+      </div>
+      <p class="muted">Los cambios se ven al momento en toda la plataforma.</p>
+    </section>
+  </main>
+</body>
+</html>
